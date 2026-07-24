@@ -1,1 +1,7 @@
-.venv
+env.txt
+place_order.py
+functions_list.py
+rub.py
+strategy.py
+livefeed/mycredintial.txt 
+my_holdings.py 
