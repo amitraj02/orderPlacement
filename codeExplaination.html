@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Detailed explanation of the bot's architecture, functions, variables, and tech stack.">
+    <title>Trading Bot Code Architecture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: rgba(22, 27, 34, 0.7);
+            --border-color: rgba(48, 54, 61, 0.8);
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent-color: #58a6ff;
+            --accent-glow: rgba(88, 166, 255, 0.15);
+            --row-hover: rgba(40, 46, 51, 0.6);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #1a2333 0%, var(--bg-color) 40%);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffffff, #58a6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .category-section {
+            background: var(--surface-color);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .category-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 48px var(--accent-glow);
+            border-color: rgba(88, 166, 255, 0.3);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background-color: var(--accent-color);
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tr:hover td {
+            background-color: var(--row-hover);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .name-cell {
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--accent-color);
+            width: 30%;
+        }
+
+        .desc-cell {
+            font-weight: 300;
+            line-height: 1.5;
+            color: #d1d5db;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Micro-interactions */
+        .name-cell {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .name-cell::after {
+            content: '';
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        tr:hover .name-cell::after {
+            width: calc(100% - 32px);
+        }
+
+        @media (max-width: 768px) {
+            .category-section {
+                padding: 16px;
+            }
+
+            .name-cell {
+                width: 40%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Codebase Explanation Guide</h1>
+            <p class="subtitle">Complete technical reference for the Live Order Placement & Sensex Buy Signal Bot</p>
+        </header>
+
+        <div class="category-section">
+            <h2>Environment & APIs</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Explanation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="name-cell">DHAN_CLIENT_ID</td>
+                        <td class="desc-cell">Client ID environment variable used to securely authenticate with the
+                            broker.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">DHAN_ACCESS_TOKEN</td>
+                        <td class="desc-cell">Access token used in tandem with Client ID to authorize secure trading
+                            actions.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">DhanHQ API</td>
+                        <td class="desc-cell">The core broker API utilized to fetch real-time Option Chains, Quotes, and
+                            Spot prices.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">mycredintial.txt</td>
+                        <td class="desc-cell">Local fallback file containing API credentials if system environment
+                            variables are not set.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <h2>Technologies & Libraries</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Technology</th>
+                        <th>Explanation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="name-cell">Python 3</td>
+                        <td class="desc-cell">The core runtime language executing the algorithmic trading bot.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">SQLite3</td>
+                        <td class="desc-cell">Lightweight, file-based relational database used to cache OHLC candle data
+                            locally.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">Pandas</td>
+                        <td class="desc-cell">High-performance data analysis library used to rapidly parse large scrip
+                            master CSVs.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">dhanhq-py</td>
+                        <td class="desc-cell">Official Python SDK for interacting with the DhanHQ REST and WebSocket
+                            endpoints.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">datetime / time</td>
+                        <td class="desc-cell">Standard libraries used to orchestrate interval sleep loops, rate-limit
+                            backoffs, and market close checks.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <h2>Key Filenames</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>File</th>
+                        <th>Explanation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="name-cell">run.py</td>
+                        <td class="desc-cell">The central orchestrator script that manages the infinite loop, fetching
+                            data, and applying the trading algorithm.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">fetch_holc_of_today_securityIDS.py</td>
+                        <td class="desc-cell">Script responsible for hitting the Dhan API, formatting Option Greek data,
+                            and writing it to the SQLite DB.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">pick_candles_apply_algo.py</td>
+                        <td class="desc-cell">Script that reads the latest 5 candles from the database and runs them
+                            through the signal detection logic.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">algo_Script.py</td>
+                        <td class="desc-cell">Contains the core mathematical logic (e.g., check_swing_low_pattern) to
+                            detect valid trade setups.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">securityID_of_today_symbols.py</td>
+                        <td class="desc-cell">Parses the broker's master CSV to accurately map dynamic option strikes to
+                            exact exchange Security IDs.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">sensexLTP.py</td>
+                        <td class="desc-cell">A utility script to query the live Spot Last Traded Price (LTP) of the
+                            Sensex Index.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">option_chain_data.db</td>
+                        <td class="desc-cell">The SQLite database file caching historical OHLC options data across
+                            ticks.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">signals.csv</td>
+                        <td class="desc-cell">A CSV log file that continuously records verified BUY signals generated by
+                            the bot.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <h2>Core Functions</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Function</th>
+                        <th>Explanation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="name-cell">print_option_chain_data()</td>
+                        <td class="desc-cell">Aggregates live Quotes and Greeks from the API, structures them, and
+                            triggers a database save.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">check_swing_low_pattern()</td>
+                        <td class="desc-cell">Analyzes an array of chronological candles to detect a precise 'Swing Low'
+                            candlestick reversal pattern.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">calculate_strikes(ltp)</td>
+                        <td class="desc-cell">Mathematically derives the 5 nearest active strikes (ATM + OTM/ITM) based
+                            on the live Spot index price.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">get_security_ids(strikes)</td>
+                        <td class="desc-cell">Cross-references generated strikes with the master CSV to locate the exact
+                            IDs required by the REST API.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">save_option_chain_data_in_database()</td>
+                        <td class="desc-cell">Performs efficient, bulk SQL INSERT operations to commit newly fetched
+                            OHLC data records to SQLite.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <h2>Important Variables & Configuration</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Explanation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="name-cell">TIME_INTERVAL</td>
+                        <td class="desc-cell">String configuration (e.g., '1m' or '3m') establishing the polling
+                            frequency and candle timeframe.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">sleep_seconds</td>
+                        <td class="desc-cell">Derived integer representing the exact duration the bot waits before
+                            initiating the next data collection cycle.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">sec_id_list</td>
+                        <td class="desc-cell">A constructed array of parsed integers representing the unique target
+                            options to request from the API.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">max_retries</td>
+                        <td class="desc-cell">Integer defining the exponential backoff limit to gracefully handle broker
+                            API rate limits.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">db_records</td>
+                        <td class="desc-cell">Temporary memory array structuring normalized OHLC and Greek API responses
+                            before writing to disk.</td>
+                    </tr>
+                    <tr>
+                        <td class="name-cell">rows_saved</td>
+                        <td class="desc-cell">An integer counter tracking the volume of rows successfully fetched and
+                            committed to the database per cycle.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

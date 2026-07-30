@@ -1,0 +1,20 @@
+run.py (every 60s)
+  │
+  ├─ Market closed? → STOP
+  │
+  ├─ Load credentials
+  ├─ Get Nifty LTP → niftyLTP.py
+  ├─ Calculate ATM + 5 strikes → nifty_striks_calculater.py
+  ├─ Resolve Security IDs → CSV scan
+  ├─ Fetch LTP/OI/Delta → quote_data (display only)
+  ├─ Fetch Greeks → option_chain API
+  ├─ Fetch real OHLC → intraday_minute_data × 10 calls
+  ├─ UPSERT → option_chain_data.db
+  │
+  ├─ Print terminal strike table
+  │
+  ├─ For each strike × CE/PE:
+  │    └─ Get last 5 candles → apply swing low algo
+  │         └─ All 5 conditions? → 🔥 BUY SIGNAL → signals.csv + voice
+  │
+  └─ Wait 60s → repeat

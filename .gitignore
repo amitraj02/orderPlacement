@@ -5,3 +5,9 @@ rub.py
 strategy.py
 livefeed/mycredintial.txt 
 my_holdings.py 
+market_local_database.db
+daily_data.db
+algo.txt
+/Users/amitraj/git_repo_project/LiveOrderPlacement/livefeed/algo_Script.py
+LiveAlgoOrder.py
+run_script.py

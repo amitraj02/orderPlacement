@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LiveOrderPlacement - Project Files Info</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #0f172a;
@@ -13,6 +14,8 @@
             --accent: #38bdf8;
             --accent-glow: rgba(56, 189, 248, 0.4);
             --border-color: rgba(255, 255, 255, 0.1);
+            --green: #4ade80;
+            --purple: #a78bfa;
         }
 
         body {
@@ -22,20 +25,17 @@
             margin: 0;
             padding: 2rem;
             min-height: 100vh;
-            background-image: 
+            background-image:
                 radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
                 radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
             background-attachment: fixed;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1300px; margin: 0 auto; }
 
         header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2.5rem;
             animation: fadeInDown 0.8s ease-out;
         }
 
@@ -48,15 +48,83 @@
             margin-bottom: 0.5rem;
         }
 
-        p.subtitle {
-            color: var(--text-muted);
-            font-size: 1.1rem;
+        p.subtitle { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* ── Flow Diagram ─────────────────────────────────────── */
+        .flow-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out;
         }
 
+        .flow-section h2 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .flow-step {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 10px;
+            padding: 0.7rem 1.2rem;
+            font-size: 0.88rem;
+            color: #bae6fd;
+            text-align: center;
+            min-width: 160px;
+        }
+
+        .flow-step .step-num {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.3rem;
+        }
+
+        .flow-step .step-file {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: #7dd3fc;
+        }
+
+        .flow-arrow {
+            color: var(--accent);
+            font-size: 1.4rem;
+            font-weight: 300;
+        }
+
+        .flow-signal {
+            background: rgba(74, 222, 128, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            border-radius: 10px;
+            padding: 0.7rem 1.2rem;
+            font-size: 0.88rem;
+            color: #bbf7d0;
+            text-align: center;
+            min-width: 140px;
+        }
+
+        /* ── Table ────────────────────────────────────────────── */
         .table-container {
             background: var(--bg-card);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 16px;
             border: 1px solid var(--border-color);
             padding: 1rem;
@@ -65,11 +133,7 @@
             animation: fadeInUp 0.8s ease-out;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
 
         th {
             background-color: rgba(15, 23, 42, 0.6);
@@ -84,27 +148,35 @@
         }
 
         th:first-child { border-top-left-radius: 8px; }
-        th:last-child { border-top-right-radius: 8px; }
+        th:last-child  { border-top-right-radius: 8px; }
 
         td {
             padding: 1.2rem 1.5rem;
             border-bottom: 1px solid var(--border-color);
             transition: all 0.3s ease;
+            vertical-align: top;
         }
 
-        tr {
-            transition: background-color 0.2s ease, transform 0.2s ease;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
+        tr { transition: background-color 0.2s ease, transform 0.2s ease; }
+        tr:last-child td { border-bottom: none; }
         tr:hover {
             background-color: rgba(255, 255, 255, 0.03);
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
+
+        /* section separator row */
+        tr.section-header td {
+            background: rgba(56, 189, 248, 0.07);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.6rem 1.5rem;
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        tr.section-header:hover { transform: none; background: rgba(56,189,248,0.07); box-shadow: none; }
 
         .file-name {
             font-family: 'Fira Code', 'Courier New', Courier, monospace;
@@ -117,214 +189,332 @@
             display: inline-block;
         }
 
-        .dir-name {
-            color: #93c5fd;
-            font-weight: 600;
+        .dir-name { color: #93c5fd; font-weight: 600; }
+
+        .description { color: #cbd5e1; line-height: 1.6; font-size: 0.95rem; }
+        .description code {
+            font-family: 'Fira Code', monospace;
+            background: rgba(255,255,255,0.08);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: #7dd3fc;
         }
 
-        .description {
-            color: #cbd5e1;
-            line-height: 1.6;
-            font-size: 0.95rem;
-        }
+        .badge-row { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
         .tag {
             display: inline-block;
             padding: 0.2rem 0.6rem;
             border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 600;
+            font-size: 0.72rem;
+            font-weight: 700;
             text-transform: uppercase;
-            margin-top: 0.5rem;
+            letter-spacing: 0.04em;
         }
 
-        .tag-db { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
-        .tag-py { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
-        .tag-data { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
-        .tag-img { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.3); }
-        .tag-config { background: rgba(100, 116, 139, 0.3); color: #e2e8f0; border: 1px solid rgba(100, 116, 139, 0.4); }
+        .tag-db     { background: rgba(245,158,11,0.2);  color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+        .tag-py     { background: rgba(56,189,248,0.2);  color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
+        .tag-data   { background: rgba(16,185,129,0.2);  color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+        .tag-img    { background: rgba(168,85,247,0.2);  color: #d8b4fe; border: 1px solid rgba(168,85,247,0.3); }
+        .tag-config { background: rgba(100,116,139,0.3); color: #e2e8f0; border: 1px solid rgba(100,116,139,0.4); }
+        .tag-updated{ background: rgba(74,222,128,0.15); color: #86efac; border: 1px solid rgba(74,222,128,0.3); }
+        .tag-new    { background: rgba(251,191,36,0.15); color: #fcd34d; border: 1px solid rgba(251,191,36,0.3); }
 
         /* Animations */
         @keyframes fadeInDown {
             from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
+            to   { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        /* Custom Scrollbar for the table container */
-        .table-container::-webkit-scrollbar {
-            height: 8px;
-        }
-        .table-container::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.1);
-            border-radius: 4px;
-        }
-        .table-container::-webkit-scrollbar-thumb {
-            background: rgba(255,255,255,0.2);
-            border-radius: 4px;
-        }
-        .table-container::-webkit-scrollbar-thumb:hover {
-            background: rgba(255,255,255,0.3);
+            to   { opacity: 1; transform: translateY(0); }
         }
 
+        .table-container::-webkit-scrollbar { height: 8px; }
+        .table-container::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 4px; }
+        .table-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        .table-container::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+        .updated-note {
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
     </style>
-    <!-- Import Google Fonts for better typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
+<div class="container">
 
-    <div class="container">
-        <header>
-            <h1>Project Explorer</h1>
-            <p class="subtitle">LiveOrderPlacement Repository Architecture & Reference Guide</p>
-        </header>
+    <header>
+        <h1>Project Explorer</h1>
+        <p class="subtitle">LiveOrderPlacement — Architecture & Reference Guide &nbsp;|&nbsp; Nifty Options Swing Low Bot</p>
+    </header>
 
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th width="35%">File Name / Path</th>
-                        <th width="65%">Purpose & Description</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Root Files -->
-                    <tr>
-                        <td>
-                            <span class="file-name">.gitignore</span>
-                            <br><span class="tag tag-config">Config</span>
-                        </td>
-                        <td class="description">Standard Git ignore file to exclude unnecessary files, folders, and sensitive data (like credentials) from source control.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name">api-scrip-master-detailed.csv</span>
-                            <br><span class="tag tag-data">Data</span>
-                        </td>
-                        <td class="description">DhanHQ's master CSV file containing comprehensive contract specifications, symbols, and unique security IDs for the entire market.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name">bot_architecture_diagram.png</span>
-                            <br><span class="tag tag-img">Image</span>
-                        </td>
-                        <td class="description">Visual architecture diagram illustrating the overall structure and data flow of the trading bot system.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name">fetch_holc_of_today_securityIDS.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Core script to stream Nifty Option Chain data (OHLC, LTP, Volume, OI) and live server Greeks, automatically saving the live feed to a local database.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name">fetch_ltp_of_today_securityID.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Utility script that fetches the live prices (LTP) specifically for relevant Nifty options using their resolved Security IDs.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name">market_local_database.db</span>
-                            <br><span class="tag tag-db">Database</span>
-                        </td>
-                        <td class="description">Local SQLite database configured to store general market data, historical contexts, and reference information.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name">option_chain_data.db</span>
-                            <br><span class="tag tag-db">Database</span>
-                        </td>
-                        <td class="description">Dedicated SQLite database for persisting the live option chain telemetry streamed by <code>fetch_holc_of_today_securityIDS.py</code>.</td>
-                    </tr>
-
-                    <!-- Livefeed Directory Files -->
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>livefeed_flow.png</span>
-                            <br><span class="tag tag-img">Image</span>
-                        </td>
-                        <td class="description">Flow diagram specifically detailing the logic, inter-dependencies, and data flow within the <code>livefeed</code> module.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>my_holdings.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Script to authenticate, fetch, and display the user's current holdings, intraday positions, and calculate real-time Mark-to-Market (M2M) P&L via the Dhan API.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>mycredintial.txt</span>
-                            <br><span class="tag tag-config">Config</span>
-                        </td>
-                        <td class="description">Local text file securely holding DhanHQ API credentials (<code>DHAN_CLIENT_ID</code> and <code>DHAN_ACCESS_TOKEN</code>). Must not be committed to Git.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>niftyLTP.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Focused utility script dedicated to quickly fetching the Nifty 50 underlying index Last Traded Price (LTP).</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>niftyOHLClive.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Script designed to fetch the live OHLC (Open, High, Low, Close) candlestick data for the Nifty 50 index.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>nifty_striks_calculater.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Core logic that takes the live Nifty spot price and calculates the At-The-Money (ATM) strike and generates the ladder of surrounding option strikes to track.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>options_math.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Quantitative finance module implementing the Black-Scholes pricing model, Newton-Raphson implied volatility (IV) approximations, and local Greek (Delta, Gamma) computations.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>print_symbols_today.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Helper script to display the human-readable option symbols generated for today's trading session.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>securityID_of_today_symbols.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Crucial mapping module that resolves Dhan-specific numeric Security IDs corresponding to today's dynamically computed option strikes for API consumption.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>securityID_of_today_symbols_LTP.py</span>
-                            <br><span class="tag tag-py">Python</span>
-                        </td>
-                        <td class="description">Combined utility that takes today's mapped Security IDs and immediately fetches their latest live traded prices in one step.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="file-name"><span class="dir-name">livefeed/</span>symbols_today.csv</span>
-                            <br><span class="tag tag-data">Data</span>
-                        </td>
-                        <td class="description">A temporary CSV cache containing today's relevant option symbols, utilized to prevent redundant API queries and speed up the live feed initialization.</td>
-                    </tr>
-                </tbody>
-            </table>
+    <!-- ── Bot Flow Diagram ───────────────────────────────────────── -->
+    <div class="flow-section">
+        <h2>🤖 Bot Execution Flow (every 1 minute)</h2>
+        <div class="flow">
+            <div class="flow-step">
+                <span class="step-num">Step 1</span>
+                Get Nifty Spot LTP
+                <span class="step-file">niftyLTP.py</span>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <span class="step-num">Step 2</span>
+                Calculate ATM + Strikes
+                <span class="step-file">nifty_striks_calculater.py</span>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <span class="step-num">Step 3</span>
+                Resolve Security IDs
+                <span class="step-file">securityID_of_today_symbols.py</span>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <span class="step-num">Step 4</span>
+                Fetch Real 1-Min OHLC Candles
+                <span class="step-file">intraday_minute_data API</span>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <span class="step-num">Step 5</span>
+                UPSERT to SQLite DB
+                <span class="step-file">option_chain_data.db</span>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <span class="step-num">Step 6</span>
+                Analyze Last 5 Candles
+                <span class="step-file">pick_candles_apply_algo.py</span>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-signal">
+                🔥 BUY SIGNAL<br>
+                <span style="font-size:0.75rem;color:#86efac;">signals.csv + macOS voice</span>
+            </div>
         </div>
     </div>
 
+    <!-- ── File Table ─────────────────────────────────────────────── -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th width="32%">File Name / Path</th>
+                    <th width="68%">Purpose &amp; Description</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <!-- ── ROOT FILES ── -->
+                <tr class="section-header"><td colspan="2">📁 Root — Entry Points &amp; Data</td></tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name">run.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span><span class="tag tag-updated">Updated</span></div>
+                    </td>
+                    <td class="description">
+                        <strong>Main bot runner.</strong> Orchestrates the full cycle every 60 s (configurable to 3 m):
+                        calls <code>fetch_holc_of_today_securityIDS.py</code>, then <code>pick_candles_apply_algo.py</code>,
+                        and prints a live strike table to the terminal showing Strike | CE LTP | CE OI | CE Δ | PE LTP | PE OI | PE Δ
+                        with the ATM row marked. Shuts down automatically at 15:30 IST.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name">fetch_holc_of_today_securityIDS.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span><span class="tag tag-updated">Rewritten</span></div>
+                    </td>
+                    <td class="description">
+                        <strong>Core data-fetch module (fully rewritten).</strong> Each cycle it:
+                        <ol style="margin:0.5rem 0; padding-left:1.2rem; line-height:2;">
+                            <li>Fetches Nifty spot LTP → calculates ATM and 5 surrounding strikes.</li>
+                            <li>Calls <code>quote_data</code> (single batch call) for current LTP / OI / Greeks — used for the display table only.</li>
+                            <li>Calls <code>intraday_minute_data</code> per security to fetch <strong>real 1-minute OHLC candles</strong> from Dhan.</li>
+                            <li>UPSERTs candles into <code>option_chain_data.db</code> using <code>UNIQUE(candle_time, security_id)</code> to prevent duplicates.</li>
+                        </ol>
+                        Returns a result dict <code>{ rows_saved, strikes, atm_strike, expiry_date, ltp, records }</code> to <code>run.py</code>.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name">pick_candles_apply_algo.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span><span class="tag tag-updated">Updated</span></div>
+                    </td>
+                    <td class="description">
+                        <strong>Signal engine.</strong> Reads the last 5 real 1-minute OHLC candles from <code>option_chain_data.db</code>
+                        (ordered by <code>candle_time</code>) for every distinct strike × instrument type combination.
+                        Passes them as C1→C5 candles to <code>check_swing_low_pattern()</code>. On a confirmed signal,
+                        appends a row to <code>signals.csv</code> and returns the signal message to <code>run.py</code>.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name">fetch_ltp_of_today_securityID.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span></div>
+                    </td>
+                    <td class="description">Standalone utility that fetches the live LTP for each of today's relevant Nifty option security IDs using a single <code>quote_data</code> call. Useful for spot-checking prices outside the main bot loop.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name">option_chain_data.db</span>
+                        <div class="badge-row"><span class="tag tag-db">Database</span><span class="tag tag-updated">New Schema</span></div>
+                    </td>
+                    <td class="description">
+                        <strong>Primary SQLite database.</strong> Stores real per-minute OHLC candles for each option strike.
+                        Table: <code>option_chain</code> — columns: <code>candle_time, expiry_date, strike, instrument_type,
+                        security_id, open, high, low, close, volume, oi, ltp, delta, gamma</code>.
+                        <br>Unique constraint on <code>(candle_time, security_id)</code> ensures no duplicate candles.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name">signals.csv</span>
+                        <div class="badge-row"><span class="tag tag-data">Output</span></div>
+                    </td>
+                    <td class="description">Auto-generated CSV log of detected Swing Low buy signals. Columns: <code>date, time, index, strike, option_type, expiry, price, delta</code>. Appended to — never overwritten — so historical signals are preserved.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name">market_local_database.db</span>
+                        <div class="badge-row"><span class="tag tag-db">Database</span></div>
+                    </td>
+                    <td class="description">Secondary SQLite database reserved for general market data, historical context, or future reference storage outside the live option chain feed.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name">api-scrip-master-detailed.csv</span>
+                        <div class="badge-row"><span class="tag tag-data">Data</span></div>
+                    </td>
+                    <td class="description">DhanHQ's full market master CSV (~36 MB). Used by <code>securityID_of_today_symbols.py</code> to resolve the numeric Security ID for each Nifty option strike and expiry. Must be kept up to date.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name">.gitignore</span>
+                        <div class="badge-row"><span class="tag tag-config">Config</span></div>
+                    </td>
+                    <td class="description">Excludes credentials, <code>.db</code> files, <code>__pycache__</code>, and large data files from Git version control.</td>
+                </tr>
+
+                <!-- ── LIVEFEED MODULE ── -->
+                <tr class="section-header"><td colspan="2">📁 livefeed/ — Supporting Modules</td></tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>algo_Script.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span><span class="tag tag-updated">Updated</span></div>
+                    </td>
+                    <td class="description">
+                        <strong>Pattern detection logic.</strong> Contains <code>check_swing_low_pattern(candles)</code> — validates all 5 conditions for a Swing Low on a list of 5 OHLC candle dicts:
+                        <ul style="margin:0.5rem 0; padding-left:1.2rem; line-height:1.9; color:#94a3b8; font-size:0.88rem;">
+                            <li><strong>cond1:</strong> C3 low is <em>strictly</em> less than C1, C2, C4, C5 lows (unique pivot low)</li>
+                            <li><strong>cond2:</strong> C4 is a green candle (close &gt; open)</li>
+                            <li><strong>cond3:</strong> C5 is a green candle (close &gt; open)</li>
+                            <li><strong>cond4:</strong> C5 close &gt; C3 high (breakout confirmation)</li>
+                            <li><strong>cond5:</strong> Price structure — C1 close &gt; C2 close, C2 close &gt; C3 low, C3 low &lt; C4 open &lt; C5 open</li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>niftyLTP.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span></div>
+                    </td>
+                    <td class="description">Fetches the Nifty 50 spot index Last Traded Price via <code>ticker_data({ "IDX_I": [13] })</code>. Returns a <code>float</code> LTP or <code>None</code> on failure. Called at the start of every bot cycle to anchor the ATM calculation.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>nifty_striks_calculater.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span></div>
+                    </td>
+                    <td class="description">Takes the live Nifty spot LTP and returns <code>(atm_strike, [strike_list])</code>. Rounds the spot to the nearest 50-point multiple for ATM and generates 2 strikes above and 2 below for a total of 5 strikes to monitor.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>securityID_of_today_symbols.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span></div>
+                    </td>
+                    <td class="description">Maps each option strike to its Dhan numeric Security ID by scanning <code>api-scrip-master-detailed.csv</code>. Filters for <code>NSE → OPTIDX → NIFTY</code> at the nearest expiry. Returns <code>(expiry_date, { strike: { 'CE': id, 'PE': id } })</code>.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>mycredintial.txt</span>
+                        <div class="badge-row"><span class="tag tag-config">Config</span></div>
+                    </td>
+                    <td class="description">Local credential file holding <code>DHAN_CLIENT_ID</code> and <code>DHAN_ACCESS_TOKEN</code>. Read by all scripts as a fallback when OS environment variables are not set. <strong>Never commit to Git.</strong> Rotate the token daily before market open.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>my_holdings.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span></div>
+                    </td>
+                    <td class="description">Standalone script to fetch and display the user's current stock holdings and intraday positions via the Dhan API. Useful for checking portfolio status independently of the options bot.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>niftyOHLClive.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span></div>
+                    </td>
+                    <td class="description">Fetches the live OHLC quote for the Nifty 50 index using <code>quote_data({ "IDX_I": [13] })</code> and prints a formatted snapshot. Standalone diagnostic tool — not used in the main bot loop.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>options_math.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span></div>
+                    </td>
+                    <td class="description">Quantitative finance module implementing Black-Scholes pricing, Newton-Raphson implied volatility (IV) solver, and local Delta/Gamma calculations. Used for cross-checking server-provided Greeks from the Dhan option chain endpoint.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>print_symbols_today.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span></div>
+                    </td>
+                    <td class="description">Helper that displays today's human-readable option symbols (e.g. <code>NIFTY26JUL23900CE</code>) for the computed strikes. Useful for manual verification before market open.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>securityID_of_today_symbols_LTP.py</span>
+                        <div class="badge-row"><span class="tag tag-py">Python</span></div>
+                    </td>
+                    <td class="description">Combined utility — resolves Security IDs for today's strikes, then immediately fetches their live LTP in a single pass. Useful for quick pre-market sanity checks.</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <span class="file-name"><span class="dir-name">livefeed/</span>symbols_today.csv</span>
+                        <div class="badge-row"><span class="tag tag-data">Data</span></div>
+                    </td>
+                    <td class="description">Temporary session cache of today's resolved option symbols and their Security IDs. Written at session start to avoid redundant CSV scans during the live feed loop.</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <p class="updated-note">Last updated: 2026-07-27 &nbsp;|&nbsp; Architecture v2 — Real 1-Min OHLC Candles via <code>intraday_minute_data</code></p>
+
+</div>
 </body>
 </html>

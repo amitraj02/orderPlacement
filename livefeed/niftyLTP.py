@@ -21,7 +21,7 @@ def get_nifty_ltp():
                     
     if not client_id or not access_token:
         print("Error: Missing DHAN_CLIENT_ID or DHAN_ACCESS_TOKEN")
-        sys.exit(1)
+        return None
 
     dhan_context = DhanContext(client_id, access_token)
     dhan = dhanhq(dhan_context)
@@ -32,7 +32,7 @@ def get_nifty_ltp():
     
     if ticker_response.get('status') != 'success':
         print(f"Failed to get ticker data: {ticker_response}")
-        sys.exit(1)
+        return None
         
     data = ticker_response.get('data', {})
     if 'data' in data:
@@ -43,7 +43,7 @@ def get_nifty_ltp():
     
     if not sec_data:
         print(f"Could not extract Nifty 50 data from response: {ticker_response}")
-        sys.exit(1)
+        return None
         
     last_price = sec_data.get('last_price')
     if last_price is not None:
